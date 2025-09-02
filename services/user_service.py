@@ -7,10 +7,13 @@ class UserService:
     def __init__(self, db: Session):
         self.repo = UserRepository(db)
 
-    def create_user(self, username: str, email: str):
+    def create_user(self, username: str, email: str, password: str):
         if self.repo.get_by_username(username):
             raise HTTPException(status_code=400, detail="Usuario ya existe")
-        user = User(username=username, email=email)
+        from passlib.context import CryptContext
+        pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+        hashed_password = pwd_context.hash(password)
+        user = User(username=username, email=email, password=hashed_password)
         return self.repo.create(user)
 
     def list_users(self):

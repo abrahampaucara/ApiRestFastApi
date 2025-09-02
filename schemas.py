@@ -5,6 +5,7 @@ from typing import Optional
 # Schema para crear un usuario
 # ------------------------------
 class UserCreate(BaseModel):
+    username: str
     email: EmailStr
     password: str
 
@@ -13,6 +14,7 @@ class UserCreate(BaseModel):
 # ------------------------------
 class UserResponse(BaseModel):
     id: int
+    username: str
     email: EmailStr
 
     model_config = {
